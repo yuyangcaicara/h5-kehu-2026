@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>你的获客思路还有效吗</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 顶部信任条 -->
+  <div class="top-bar">
+    <span class="bar-badge">免费测试</span>
+    <span>基于 60 万+ 中小商家经营数据</span>
+  </div>
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <h1 class="hero-title">你的获客思路<br>还有效吗？</h1>
+    <p class="hero-desc">同行找客户的方式，这两年变化很大。<br>选出你正在用的，<strong>对比一下当前趋势</strong> 👇</p>
+  </section>
+
+  <!-- 选择区 -->
+  <section class="check-section">
+    <div class="check-header">
+      <p class="check-question">你现在主要靠什么方式找客户？</p>
+      <p class="check-hint">选出你正在用的（可多选）</p>
+    </div>
+    <div class="check-list" id="checkList">
+      <!-- JS 填充 -->
+    </div>
+    <button class="check-submit" id="checkSubmit" disabled>
+      选好了，看看对比结果
+    </button>
+  </section>
+
+  <!-- 结果区（提交后显示） -->
+  <section class="result-section" id="resultSection">
+
+    <!-- ① 认知翻转卡 -->
+    <div class="flip-card" id="flipCard">
+      <div class="flip-icon" id="flipIcon">⚠️</div>
+      <h3 class="flip-title" id="flipTitle"></h3>
+      <p class="flip-desc" id="flipDesc"></p>
+    </div>
+
+    <!-- ② 趋势对比面板 -->
+    <div class="trend-panel" id="trendPanel">
+      <h4 class="trend-header">📊 2026 获客趋势 TOP3</h4>
+      <div class="trend-list">
+        <div class="trend-row">
+          <span class="trend-rank hot">TOP1</span>
+          <span class="trend-name">短视频 / 直播获客</span>
+          <div class="trend-bar"><div class="bar-fill" style="width:82%"></div></div>
+          <span class="trend-pct">82%</span>
+        </div>
+        <div class="trend-row">
+          <span class="trend-rank hot">TOP2</span>
+          <span class="trend-name">私域 + 内容运营</span>
+          <div class="trend-bar"><div class="bar-fill" style="width:67%"></div></div>
+          <span class="trend-pct">67%</span>
+        </div>
+        <div class="trend-row">
+          <span class="trend-rank">TOP3</span>
+          <span class="trend-name">精准广告投放</span>
+          <div class="trend-bar"><div class="bar-fill" style="width:54%"></div></div>
+          <span class="trend-pct">54%</span>
+        </div>
+      </div>
+      <div class="trend-coverage" id="trendCoverage">
+        <span class="coverage-label">你的趋势覆盖度</span>
+        <span class="coverage-score" id="coverageScore">0/3</span>
+      </div>
+    </div>
+
+    <!-- ③ 差距提示卡 -->
+    <div class="gap-card" id="gapCard">
+      <p class="gap-text" id="gapText"></p>
+    </div>
+
+    <!-- ④ 半打码数据面板 -->
+    <div class="data-panel">
+      <h4 class="data-header">🔒 你的行业同行数据（部分）</h4>
+      <div class="data-grid">
+        <div class="data-item">
+          <span class="data-label">同行获客方式 TOP1</span>
+          <span class="data-value blurred">短视频 + ***</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">平均获客成本</span>
+          <span class="data-value blurred">¥ ***/人</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">最佳获客组合</span>
+          <span class="data-value blurred">*** + ***</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">同行月均新客数</span>
+          <span class="data-value blurred">***人/月</span>
+        </div>
+      </div>
+      <p class="data-unlock">👆 添加顾问，免费解锁完整数据</p>
+    </div>
+
+    <!-- ⑤ 加微 CTA -->
+    <div class="cta-block">
+      <div class="cta-qr">
+        <div class="qr-box">
+          <span>顾问二维码</span>
+          <span class="qr-hint">长按识别添加</span>
+        </div>
+      </div>
+      <div class="cta-right">
+        <p class="cta-main">添加顾问，<strong>免费领完整报告</strong></p>
+        <p class="cta-items">行业数据 + 同行案例 + 获客建议</p>
+        <div class="cta-urgency">
+          <span class="urgency-dot"></span>
+          今日剩余名额：<strong id="quota">18</strong> 个
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-social">
+      <span class="social-avatars">
+        <i class="av" style="background:#FF6B6B"></i>
+        <i class="av" style="background:#4ECDC4"></i>
+        <i class="av" style="background:#45B7D1"></i>
+        <i class="av" style="background:#96CEB4"></i>
+        <i class="av" style="background:#FFA07A"></i>
+      </span>
+      <span class="social-num" id="socialText">2,847 位商家已领取</span>
+    </div>
+
+  </section>
+
+  <!-- 底部信任 -->
+  <footer class="trust-footer">
+    <span>🎁 限时免费</span>
+    <span>✅ 不做推销</span>
+    <span>✅ 随时可删</span>
+  </footer>
+
+</div>
+<script src="main.js"></script>
+</body>
+</html>

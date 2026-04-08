@@ -1,0 +1,140 @@
+/* ===== Reset ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  background:#f5f5f7;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+#app{max-width:420px;margin:0 auto;background:#fff;min-height:100vh;
+  box-shadow:0 0 40px rgba(0,0,0,.06)}
+
+/* ===== 顶部信任条 ===== */
+.top-bar{display:flex;align-items:center;gap:8px;padding:10px 20px;
+  font-size:12px;color:#999;background:#fafafa;
+  border-bottom:1px solid #f0f0f0}
+.bar-badge{background:#4F46E5;color:#fff;font-size:10px;font-weight:600;
+  padding:2px 10px;border-radius:4px}
+
+/* ===== 首屏 ===== */
+.hero{padding:36px 24px 20px;text-align:center}
+.hero-title{font-size:26px;font-weight:800;line-height:1.5;color:#1d1d1f;
+  margin-bottom:12px}
+.hero-desc{font-size:14px;color:#666;line-height:1.8}
+.hero-desc strong{color:#4F46E5;font-weight:700}
+
+/* ===== 选择区 ===== */
+.check-section{padding:0 20px 20px}
+.check-header{margin-bottom:16px}
+.check-question{font-size:17px;font-weight:700;color:#1d1d1f;line-height:1.4;
+  margin-bottom:6px}
+.check-hint{font-size:13px;color:#999}
+
+.check-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check-item{display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:14px 10px;border-radius:14px;text-align:center;
+  background:#fafafa;border:1.5px solid #eee;
+  cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent;
+  position:relative}
+.check-item:active{transform:scale(.97)}
+.check-item.selected{border-color:#4F46E5;background:#f0efff}
+.check-item.selected .item-check{background:#4F46E5;border-color:#4F46E5}
+.check-item.selected .item-check::after{opacity:1}
+
+.item-emoji{font-size:24px}
+.item-body{flex:1}
+.item-label{font-size:13px;font-weight:600;color:#1d1d1f;display:block;
+  line-height:1.3;margin-bottom:2px}
+.item-sub{font-size:10px;color:#999;display:block;line-height:1.3}
+.item-check{width:18px;height:18px;border-radius:5px;
+  border:2px solid #ddd;position:absolute;top:8px;right:8px;transition:all .2s}
+.item-check::after{content:'✓';position:absolute;top:-2px;left:2px;
+  font-size:12px;color:#fff;font-weight:700;opacity:0;transition:opacity .15s}
+
+/* 提交按钮 */
+.check-submit{display:block;width:100%;margin-top:20px;padding:15px;
+  border:0;border-radius:14px;font-size:15px;font-weight:700;
+  background:#e5e5e5;color:#aaa;cursor:not-allowed;transition:all .3s;
+  -webkit-tap-highlight-color:transparent}
+.check-submit:not([disabled]){background:#4F46E5;color:#fff;cursor:pointer;
+  box-shadow:0 4px 14px rgba(79,70,229,.25)}
+.check-submit:not([disabled]):active{transform:scale(.97)}
+
+/* ===== 结果区 ===== */
+.result-section{display:none;padding:0 20px 16px;
+  animation:fadeIn .4s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ① 认知翻转卡 */
+.flip-card{padding:22px 18px;margin-bottom:16px;border-radius:16px;
+  background:linear-gradient(135deg,#FFF7ED,#FEF3C7);
+  border:1px solid #FED7AA;text-align:center}
+.flip-icon{font-size:32px;margin-bottom:8px}
+.flip-title{font-size:17px;font-weight:800;color:#9A3412;
+  line-height:1.4;margin-bottom:8px}
+.flip-desc{font-size:13px;color:#78350F;line-height:1.7}
+
+/* ② 趋势对比面板 */
+.trend-panel{padding:18px;margin-bottom:16px;border-radius:16px;
+  background:#fafafa;border:1px solid #f0f0f0}
+.trend-header{font-size:15px;font-weight:700;color:#1d1d1f;margin-bottom:14px}
+.trend-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.trend-row{display:flex;align-items:center;gap:8px}
+.trend-rank{font-size:10px;font-weight:700;color:#999;background:#f0f0f0;
+  padding:2px 8px;border-radius:4px;flex-shrink:0;min-width:38px;text-align:center}
+.trend-rank.hot{color:#fff;background:#EF4444}
+.trend-name{font-size:13px;color:#1d1d1f;flex-shrink:0;min-width:100px}
+.trend-bar{flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#4F46E5,#7C3AED);
+  border-radius:4px;transition:width .6s ease}
+.trend-pct{font-size:12px;font-weight:700;color:#4F46E5;flex-shrink:0;width:30px;text-align:right}
+
+.trend-coverage{display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #e5e7eb}
+.coverage-label{font-size:13px;color:#666}
+.coverage-score{font-size:18px;font-weight:800;color:#4F46E5}
+
+/* ③ 差距提示卡 */
+.gap-card{padding:16px 18px;margin-bottom:16px;border-radius:14px;
+  background:#FEF2F2;border:1px solid #FECACA;text-align:center}
+.gap-text{font-size:13px;color:#991B1B;line-height:1.7;font-weight:500}
+
+/* ④ 半打码数据面板 */
+.data-panel{padding:18px;margin-bottom:16px;border-radius:16px;
+  background:#fafafa;border:1px solid #f0f0f0}
+.data-header{font-size:15px;font-weight:700;color:#1d1d1f;margin-bottom:14px}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.data-item{padding:14px 12px;border-radius:12px;background:#fff;
+  border:1px solid #e5e7eb;text-align:center}
+.data-label{display:block;font-size:11px;color:#999;margin-bottom:6px}
+.data-value{display:block;font-size:14px;font-weight:700;color:#1d1d1f}
+.data-value.blurred{filter:blur(5px);user-select:none;-webkit-user-select:none}
+.data-unlock{font-size:12px;color:#4F46E5;text-align:center;font-weight:500}
+
+/* ===== 加微 CTA ===== */
+.cta-block{display:flex;gap:16px;align-items:center;
+  background:#4F46E5;border-radius:18px;padding:22px 18px;margin:20px 0 12px}
+.cta-qr{flex-shrink:0}
+.qr-box{width:86px;height:86px;background:#fff;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:11px;color:#999;gap:3px}
+.qr-hint{font-size:10px;color:#bbb}
+.cta-right{flex:1;color:#fff}
+.cta-main{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:5px}
+.cta-main strong{color:#FDE68A}
+.cta-items{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:8px}
+.cta-urgency{display:flex;align-items:center;gap:6px;font-size:12px;
+  color:rgba(255,255,255,.65)}
+.cta-urgency strong{color:#FDE68A;font-weight:700}
+.urgency-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;
+  animation:blink 1.2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.cta-social{display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-bottom:4px}
+.social-avatars{display:flex}
+.av{width:18px;height:18px;border-radius:50%;display:inline-block;
+  border:2px solid rgba(0,0,0,.04);margin-right:-6px}
+.social-num{font-size:12px;color:#999;margin-left:8px}
+
+/* ===== 底部信任 ===== */
+.trust-footer{display:flex;justify-content:center;gap:16px;
+  padding:16px 24px calc(20px + env(safe-area-inset-bottom));
+  font-size:13px;color:#bbb}

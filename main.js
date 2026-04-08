@@ -15,7 +15,6 @@ let selected = new Set();
 /* ===== 初始化 ===== */
 document.addEventListener('DOMContentLoaded', () => {
   renderItems();
-  setQuota();
   setSocial();
   document.getElementById('checkSubmit').addEventListener('click', handleSubmit);
 });
@@ -83,12 +82,20 @@ function showResult() {
   const transCount = methods.filter(m => m.era === '过渡').length;
   const newCount = methods.filter(m => m.era === '当前').length;
 
+  // 是否投过广告
+  const hasAds = selected.has('ads');
+
   // ① 翻转卡
   const flipIcon = document.getElementById('flipIcon');
   const flipTitle = document.getElementById('flipTitle');
   const flipDesc = document.getElementById('flipDesc');
 
-  if (oldCount + transCount > newCount) {
+  if (hasAds) {
+    // 投过广告专属分支
+    flipIcon.textContent = '🔍';
+    flipTitle.textContent = '你已经在投广告了，这一步很多同行还没迈出来';
+    flipDesc.textContent = '不过说实话，同样在投广告的商家之间差距也不小——同样的预算，有人一个月来 200 个客户，有人只来 20 个。区别往往不在投多少，而在怎么投、投在哪。';
+  } else if (oldCount + transCount > newCount) {
     flipIcon.textContent = '📋';
     flipTitle.textContent = `你选的 ${selected.size} 种方式，放在几年前都是主流`;
     flipDesc.textContent = '这些方式本身没毛病。但现在的情况是：客户每天刷短视频 2 小时，刷朋友圈 40 分钟，路过你店门口可能 10 秒都不到——注意力在哪，生意就在哪。';
@@ -118,7 +125,13 @@ function showResult() {
 
   // ③ 差距提示卡
   const gapText = document.getElementById('gapText');
-  if (coverage === 0) {
+  if (hasAds) {
+    // 投过广告专属
+    gapText.textContent = '你已经比很多同行先行一步了。现在的问题不是要不要投，而是——你的投法，和同行里效果最好的那批人，差在哪？👇';
+    document.getElementById('gapCard').style.background = '#EFF6FF';
+    document.getElementById('gapCard').style.borderColor = '#BFDBFE';
+    gapText.style.color = '#1E40AF';
+  } else if (coverage === 0) {
     gapText.textContent = '你现在用的方式都是经过验证的，只是这两年客户的注意力转移了。看看同行正在往哪个方向走，也许能找到新的突破口 👇';
   } else if (coverage === 1) {
     gapText.textContent = '你已经迈出第一步了，同行里做得好的通常是 2-3 种方式组合着来。看看他们具体怎么搭配的 👇';
@@ -129,6 +142,91 @@ function showResult() {
     document.getElementById('gapCard').style.background = '#F0FDF4';
     document.getElementById('gapCard').style.borderColor = '#BBF7D0';
     gapText.style.color = '#166534';
+  }
+
+  // ④ 半打码数据面板（动态）
+  const dataPanel = document.getElementById('dataPanel');
+  if (hasAds) {
+    dataPanel.innerHTML = `
+      <h4 class="data-header">🔒 你的行业投放数据（部分）</h4>
+      <div class="data-grid">
+        <div class="data-item">
+          <span class="data-label">同行投放 ROI 中位数</span>
+          <span class="data-value blurred">1 : *.**</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">你这行业的单客成本参考</span>
+          <span class="data-value blurred">¥ ***</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">高 ROI 商家的投放组合</span>
+          <span class="data-value blurred">*** + ***</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">同预算下最优渠道分配</span>
+          <span class="data-value blurred">***% / ***%</span>
+        </div>
+      </div>
+      <p class="data-unlock">👆 添加顾问，免费解锁完整投放数据</p>`;
+  } else {
+    dataPanel.innerHTML = `
+      <h4 class="data-header">🔒 你的行业同行数据（部分）</h4>
+      <div class="data-grid">
+        <div class="data-item">
+          <span class="data-label">同行获客方式 TOP1</span>
+          <span class="data-value blurred">短视频 + ***</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">平均获客成本</span>
+          <span class="data-value blurred">¥ ***/人</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">最佳获客组合</span>
+          <span class="data-value blurred">*** + ***</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">同行月均新客数</span>
+          <span class="data-value blurred">***人/月</span>
+        </div>
+      </div>
+      <p class="data-unlock">👆 添加顾问，免费解锁完整数据</p>`;
+  }
+
+  // ⑤ 加微 CTA（动态）
+  const ctaBlock = document.getElementById('ctaBlock');
+  const quota = 15 + Math.floor(Math.random() * 20);
+  if (hasAds) {
+    ctaBlock.innerHTML = `
+      <div class="cta-qr">
+        <div class="qr-box">
+          <span>顾问二维码</span>
+          <span class="qr-hint">长按识别添加</span>
+        </div>
+      </div>
+      <div class="cta-right">
+        <p class="cta-main">添加顾问，<strong>免费做一次投放诊断</strong></p>
+        <p class="cta-items">看看你的投法和同行 TOP 差在哪</p>
+        <div class="cta-urgency">
+          <span class="urgency-dot"></span>
+          今日剩余名额：<strong>${quota}</strong> 个
+        </div>
+      </div>`;
+  } else {
+    ctaBlock.innerHTML = `
+      <div class="cta-qr">
+        <div class="qr-box">
+          <span>顾问二维码</span>
+          <span class="qr-hint">长按识别添加</span>
+        </div>
+      </div>
+      <div class="cta-right">
+        <p class="cta-main">添加顾问，<strong>免费领完整报告</strong></p>
+        <p class="cta-items">行业数据 + 同行案例 + 获客建议</p>
+        <div class="cta-urgency">
+          <span class="urgency-dot"></span>
+          今日剩余名额：<strong>${quota}</strong> 个
+        </div>
+      </div>`;
   }
 
   // 显示结果区
@@ -146,11 +244,6 @@ function showResult() {
   setTimeout(() => {
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 100);
-}
-
-/* ===== 名额 ===== */
-function setQuota() {
-  document.getElementById('quota').textContent = 15 + Math.floor(Math.random() * 20);
 }
 
 /* ===== 社会证明 ===== */

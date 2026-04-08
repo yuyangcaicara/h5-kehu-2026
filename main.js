@@ -16,7 +16,12 @@ let selected = new Set();
 document.addEventListener('DOMContentLoaded', () => {
   renderItems();
   setSocial();
-  document.getElementById('checkSubmit').addEventListener('click', handleSubmit);
+  const submitBtn = document.getElementById('checkSubmit');
+  submitBtn.addEventListener('click', handleSubmit);
+  submitBtn.addEventListener('touchend', e => {
+    e.preventDefault();
+    handleSubmit();
+  });
 });
 
 /* ===== 渲染选项 ===== */
@@ -33,10 +38,13 @@ function renderItems() {
     </div>
   `).join('');
 
-  list.addEventListener('click', e => {
-    const item = e.target.closest('.check-item');
-    if (!item) return;
-    toggleItem(item);
+  // 给每个选项直接绑定事件（比事件委托更兼容）
+  list.querySelectorAll('.check-item').forEach(item => {
+    item.addEventListener('click', () => toggleItem(item));
+    item.addEventListener('touchend', e => {
+      e.preventDefault();
+      toggleItem(item);
+    });
   });
 }
 
@@ -51,15 +59,17 @@ function toggleItem(el) {
     el.classList.add('selected');
   }
   const btn = document.getElementById('checkSubmit');
-  btn.disabled = selected.size === 0;
+  const isEmpty = selected.size === 0;
+  btn.disabled = isEmpty;
+  btn.classList.toggle('active', !isEmpty);
 }
 
 /* ===== 提交 ===== */
 function handleSubmit() {
   if (selected.size === 0) return;
-
-  // 禁用按钮防重复
   const btn = document.getElementById('checkSubmit');
+  if (btn.classList.contains('submitted')) return; // 防重复
+  btn.classList.add('submitted');
   btn.disabled = true;
   btn.textContent = '分析中...';
 
@@ -93,8 +103,8 @@ function showResult() {
   if (hasAds) {
     // 投过广告专属分支
     flipIcon.textContent = '🔍';
-    flipTitle.textContent = '你已经在投广告了，这一步很多同行还没迈出来';
-    flipDesc.textContent = '不过说实话，同样在投广告的商家之间差距也不小——同样的预算，有人一个月来 200 个客户，有人只来 20 个。区别往往不在投多少，而在怎么投、投在哪。';
+    flipTitle.textContent = '你投过广告，但你可能不知道——';
+    flipDesc.textContent = '你同行里效果最好的那批人，花的钱不一定比你多，但他们的投法有一个共同点。这个共同点不是素材好不好、出价高不高——而是大多数人根本没意识到的一个环节。';
   } else if (oldCount + transCount > newCount) {
     flipIcon.textContent = '📋';
     flipTitle.textContent = `你选的 ${selected.size} 种方式，放在几年前都是主流`;
@@ -127,7 +137,7 @@ function showResult() {
   const gapText = document.getElementById('gapText');
   if (hasAds) {
     // 投过广告专属
-    gapText.textContent = '你已经比很多同行先行一步了。现在的问题不是要不要投，而是——你的投法，和同行里效果最好的那批人，差在哪？👇';
+    gapText.textContent = '那个环节到底是什么？你的投法和 TOP 同行差在哪一步？下面有一份诊断能帮你看清楚 👇';
     document.getElementById('gapCard').style.background = '#EFF6FF';
     document.getElementById('gapCard').style.borderColor = '#BFDBFE';
     gapText.style.color = '#1E40AF';

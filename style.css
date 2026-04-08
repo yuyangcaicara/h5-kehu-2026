@@ -53,9 +53,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
   border:0;border-radius:14px;font-size:15px;font-weight:700;
   background:#e5e5e5;color:#aaa;cursor:not-allowed;transition:all .3s;
   -webkit-tap-highlight-color:transparent}
-.check-submit:not([disabled]){background:#4F46E5;color:#fff;cursor:pointer;
+.check-submit:not([disabled]),.check-submit.active{background:#4F46E5;color:#fff;cursor:pointer;
   box-shadow:0 4px 14px rgba(79,70,229,.25)}
-.check-submit:not([disabled]):active{transform:scale(.97)}
+.check-submit:not([disabled]):active,.check-submit.active:active{transform:scale(.97)}
 
 /* ===== 结果区 ===== */
 .result-section{display:none;padding:0 20px 16px;
@@ -76,7 +76,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
   background:#fafafa;border:1px solid #f0f0f0}
 .trend-header{font-size:15px;font-weight:700;color:#1d1d1f;margin-bottom:14px}
 .trend-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-.trend-row{display:flex;align-items:center;gap:8px}
+.trend-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .trend-rank{font-size:10px;font-weight:700;color:#999;background:#f0f0f0;
   padding:2px 8px;border-radius:4px;flex-shrink:0;min-width:38px;text-align:center}
 .trend-rank.hot{color:#fff;background:#EF4444}
@@ -85,6 +85,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue"
 .bar-fill{height:100%;background:linear-gradient(90deg,#4F46E5,#7C3AED);
   border-radius:4px;transition:width .6s ease}
 .trend-pct{font-size:12px;font-weight:700;color:#4F46E5;flex-shrink:0;width:30px;text-align:right}
+.trend-desc{width:100%;font-size:11px;color:#999;line-height:1.4;
+  padding-left:48px;margin-top:-2px}
 
 .trend-coverage{display:flex;align-items:center;justify-content:space-between;
   padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #e5e7eb}
